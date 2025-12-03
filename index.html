@@ -1543,6 +1543,10 @@
         /* Auth state */
         auth.onAuthStateChanged(user => {
             if (user) {
+                // --- FIX: Always hide splash screen once Firebase finishes loading ---
+                const splash = document.getElementById('splashScreen');
+                if (splash) splash.classList.add('hidden');
+
                 currentUser = user;
                 db.ref('users/' + currentUser.uid).update({ online: true });
                 hide($('authModal'));
@@ -1551,6 +1555,10 @@
                 hide($('settingsModal'));
                 initAfterAuth();
             } else {
+                // Hide splash even if the user is not logged in
+                const splash = document.getElementById('splashScreen');
+                if (splash) splash.classList.add('hidden');
+
                 hide($('addFriendModal'));
                 hide($('settingsModal'));
                 hide($('moreModal'));
